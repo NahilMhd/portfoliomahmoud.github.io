@@ -280,18 +280,6 @@ li { margin-bottom: .3rem; }
   box-shadow: var(--shadow); border-left: 4px solid var(--gold);
 }
 
-/* ---------- Tableau des compétences ---------- */
-.table-competences {
-  width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden;
-  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-}
-.table-competences th, .table-competences td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--slate-200); }
-.table-competences thead th { background: var(--slate-800); color: #fff; font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
-.table-competences tbody th { color: var(--blue-700); }
-.table-competences tbody tr { transition: background .2s; }
-.table-competences tbody tr:hover { background: var(--gold-soft); }
-.table-competences tbody tr:last-child > * { border-bottom: 0; }
-
 /* ---------- Fil d'Ariane, sommaire, pagination ---------- */
 .breadcrumb {
   padding: .8rem max(1.25rem, calc((100% - 1100px) / 2));
@@ -337,10 +325,6 @@ li { margin-bottom: .3rem; }
   font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
   color: var(--slate-900); background: var(--gold);
 }
-.ac-card { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
-.ac-card .ac-code { margin-bottom: .25rem; }
-.ac-card .card-link { margin-top: auto; padding-top: .75rem; }
-.ac-card .ac-status { margin-bottom: .5rem; }
 
 .ac-header { position: relative; }
 .ac-header .ac-code { margin-bottom: 1rem; background: rgba(0, 0, 0, .35); }
@@ -359,8 +343,7 @@ li { margin-bottom: .3rem; }
 .ac-analyse-grid > div:nth-child(3) { border-top-color: var(--gold); }
 .ac-analyse-grid h3 { font-size: 1.05rem; }
 
-/* ---------- Projets ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: .6rem; padding-top: 1.5rem; padding-bottom: 0; }
+/* ---------- Boutons de filtre (réutilisés : Tout déplier / replier) ---------- */
 .filter-btn {
   padding: .5rem 1.2rem; border-radius: 999px; border: 2px solid var(--slate-200);
   background: var(--surface); color: var(--slate-700); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
@@ -368,18 +351,6 @@ li { margin-bottom: .3rem; }
 }
 .filter-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
 .filter-btn.active { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
-
-.project {
-  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 2rem; margin-bottom: 2.5rem; border-left: 6px solid var(--blue-500);
-  transition: box-shadow .3s var(--ease), border-color .3s;
-}
-.project:hover { box-shadow: var(--shadow-lg); border-left-color: var(--gold); }
-.project[hidden], .project.is-hidden { display: none; }
-.project > header { margin-bottom: 1rem; }
-.project h3 { margin-top: 1.5rem; color: var(--blue-700); font-size: 1.1rem; }
-.project-meta { color: var(--slate-500); font-size: .92rem; margin-bottom: .5rem; }
-.project-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
 /* ---------- Stage / Contact ---------- */
 .info-list { list-style: none; padding: 0; }
@@ -432,8 +403,6 @@ li { margin-bottom: .3rem; }
   .two-columns { grid-template-columns: 1fr; gap: 2rem; }
   .section { padding-top: 3rem; padding-bottom: 3rem; }
   .ac-header .ac-status { position: static; margin-top: 1rem; }
-  .table-competences { display: block; overflow-x: auto; }
-  .project { padding: 1.25rem; }
 }
 @keyframes slide-down { from { opacity: 0; transform: translateY(-8px); } }
 
@@ -556,11 +525,6 @@ li { margin-bottom: .3rem; }
   .ac-row-arrow { display: none; }
 }
 
-/* ---------- Introduction de l'accueil ---------- */
-.hero-intro {
-  max-width: 68ch; margin: 1.5rem auto 0; font-size: 1.05rem; color: var(--slate-700);
-}
-
 /* ---------- Apprentissages : 4 menus en carré (C1 C2 / C3 C4) ---------- */
 .acc-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -579,3 +543,11 @@ li { margin-bottom: .3rem; }
 @media (max-width: 900px) {
   .acc-list { grid-template-columns: 1fr; }
 }
+
+/* ---------- Introduction de l'accueil ---------- */
+.hero-intro {
+  max-width: 68ch; margin: 1.5rem auto 0; font-size: 1.05rem; color: var(--slate-700);
+}
+
+/* ---------- Pages d'AC : lecteur PDF directement sous le titre de section ---------- */
+h2 + .pdf-preview { margin-top: 0; }
